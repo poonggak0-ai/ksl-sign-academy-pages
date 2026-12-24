@@ -1,0 +1,26 @@
+{
+  "name": "수어 배우기",
+  "short_name": "수어 배우기",
+  "description": "한국수어 180개 단어 · 국립국어원 공식 영상 · 퀴즈 · 학습 진도 무료 학습",
+  "lang": "ko",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "start_url": "./",
+  "scope": "./",
+  "theme_color": "#0F766E",
+  "background_color": "#0F766E",
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
