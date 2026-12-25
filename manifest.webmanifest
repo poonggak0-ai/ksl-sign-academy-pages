@@ -1,7 +1,7 @@
 {
   "name": "수어 배우기",
   "short_name": "수어 배우기",
-  "description": "한국수어 180개 단어 · 국립국어원 공식 영상 · 퀴즈 · 학습 진도 무료 학습",
+  "description": "한국수어 180개 단어 · 필수 20단어 AI 실사 강사 선학습 + 국립국어원 공식 영상 복습 · 퀴즈 · 학습 진도 무료 학습",
   "lang": "ko",
   "display": "standalone",
   "orientation": "portrait-primary",

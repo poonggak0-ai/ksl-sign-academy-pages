@@ -13,7 +13,7 @@
 <meta name="apple-mobile-web-app-title" content="수어 배우기" />
 <meta name="mobile-web-app-capable" content="yes" />
 <title>수어 배우기</title>
-<meta name="description" content="무료 한국수어 학습 도우미. 1단계 국립국어원 한국수어사전 공식 영상으로 먼저 익히고(여성 음성 · 0.5배속 · 3회 반복 · 수형 설명), 2단계 사전 페이지에서 용례·비슷한 수어·변이형·입모양으로 복습해요. 180개 단어 퀴즈·학습 진도 관리 무료 제공." />
+<meta name="description" content="무료 한국수어 학습 도우미. 필수 20단어는 1단계 AI 실사 강사 시범 영상으로 선학습하고 2단계 국립국어원 공식 영상·사전 페이지에서 복습해요. 나머지 160단어는 국립국어원 공식 영상으로 익혀요(여성 음성 · 0.5/1.0배속 · 3회 반복 · 수형 설명). 180개 단어 퀴즈·학습 진도 관리 무료 제공." />
 <style>
 /*
   이 페이지가 될 수 있는 것 세 가지:
@@ -438,6 +438,20 @@ button:focus-visible, a:focus-visible, summary:focus-visible{outline:3px solid v
 .topic-chip.on{background:linear-gradient(180deg,#ffd769,#ffbe2e);color:var(--gold-ink);border-color:var(--gold)}
 .topic-chip.on small{opacity:.8}
 .grid-empty{text-align:center;color:var(--muted);font-weight:700;font-size:14px;margin:16px 0 4px}
+
+/* ── AI 선학습 20단어 (실사 강사 시범 영상) ── */
+.ai-jump{display:flex;align-items:center;gap:10px;width:100%;margin:0 0 10px;min-height:48px;padding:8px 12px;border-radius:14px;border:1.5px solid rgba(94,224,192,.6);background:linear-gradient(180deg,#143442,#102433);color:#d9fff6;cursor:pointer;text-align:left;transition:transform .08s}
+.ai-jump:active{transform:scale(.985)}
+.ai-jump .aj-kicker{flex:none;font-size:11.5px;font-weight:800;color:#06231d;background:linear-gradient(180deg,#9ff5e4,#5ee0c0);border-radius:999px;padding:3px 9px;white-space:nowrap}
+.ai-jump .aj-main{font-weight:800;font-size:14.5px;line-height:1.3;word-break:keep-all}
+.ai-jump .aj-main small{display:block;font-size:11.5px;font-weight:600;color:var(--muted)}
+.ai-jump.on{border-color:#9ff5e4;box-shadow:0 0 0 1px #5ee0c0,0 6px 16px rgba(94,224,192,.2)}
+.ai-notice{margin:9px 2px 0;padding:9px 12px;border-radius:12px;background:#0f2a2a;border:1px solid rgba(94,224,192,.5);color:#c9fff2;font-size:12.5px;font-weight:700;line-height:1.5;word-break:keep-all}
+.ai-notice b{color:#ffe2a0}
+.official-video-wrap.ai{border-color:rgba(94,224,192,.6)}
+.topic-chip.ai-chip{border-color:rgba(94,224,192,.7);color:#9ff5e4}
+.topic-chip.ai-chip.on{background:linear-gradient(180deg,#a6f7e7,#49cdb3);color:#06231d;border-color:#a6f7e7}
+.wcard .m-ai{color:#8ff0ff}
 .poster .p-word{min-height:1.25em}
 
 /* ── 인터랙티브 수어 동작 가이드 무대 ─────────────── */
@@ -647,7 +661,7 @@ body.voice-off .line-say,body.voice-off .scn-voice{opacity:.35}
   <section id="panel-learn" class="panel" aria-label="수어 배우기">
     <div class="posnote" id="posNote" role="note" aria-label="학습 안내">
       <span class="posnote-badge">무료 학습 도우미</span>
-      <p>무료 한국수어 학습 도우미 — 1단계 국립국어원 한국수어사전 <b>공식 영상</b>으로 먼저 익히고(여성 음성 · 0.5/1.0배속 · 3회 반복 · 수형 설명), 2단계 사전 페이지에서 용례·비슷한 수어·변이형·입모양으로 복습해요. 180개 단어 퀴즈·진도 관리도 무료로 제공합니다.</p>
+      <p>무료 한국수어 학습 도우미 — 필수 20단어는 1단계 <b>AI 실사 강사 시범 영상</b>으로 선학습하고, 2단계 <b>국립국어원 공식 영상</b>·사전 페이지에서 수형 설명·용례·비슷한 수어·변이형·입모양으로 꼭 복습해요. 나머지 160단어는 1단계 국립국어원 공식 영상으로 익히고(여성 음성 · 0.5/1.0배속 · 3회 반복), 2단계 복습 체크. 180개 단어 퀴즈·진도 관리도 무료로 제공합니다.</p>
     </div>
     <div class="roadmap">
       <div class="acts" role="tablist" aria-label="단계 선택">
@@ -674,6 +688,11 @@ body.voice-off .line-say,body.voice-off .scn-voice{opacity:.35}
         </div>
         <div class="bar"><i id="barFill" style="width:0%"></i></div>
       </div>
+
+      <button type="button" class="ai-jump" id="aiJumpChip" aria-pressed="false">
+        <span class="aj-kicker" aria-hidden="true">🎬 AI 선학습</span>
+        <span class="aj-main">🎬 AI 영상 20 <small>실사 강사 시범 영상 · 국립국어원 공식 복습 20단어 모아보기</small></span>
+      </button>
 
       <details class="brief" id="stageBrief" data-stage="basic">
         <summary>
@@ -715,7 +734,7 @@ body.voice-off .line-say,body.voice-off .scn-voice{opacity:.35}
         </div>
         <div class="official-stage" id="officialStage">
           <div class="official-top">
-            <span class="of-kicker">📖 국립국어원 한국수어사전 공식 영상</span>
+            <span class="of-kicker" id="ofKicker">📖 국립국어원 한국수어사전 공식 영상</span>
             <span class="rep-chip" id="repLearn" hidden aria-live="polite"></span>
           </div>
           <div class="seal" id="seal" aria-hidden="true"><span>배움<br>완료</span></div>
@@ -724,7 +743,7 @@ body.voice-off .line-say,body.voice-off .scn-voice{opacity:.35}
           <div class="official-video-wrap" id="officialVideoWrap" hidden>
             <video id="vOfficial" class="official-video" controls playsinline preload="metadata"
                    aria-label="국립국어원 한국수어사전 공식 수어 영상"></video>
-            <p class="ov-cap">📖 국립국어원 한국수어사전 공식 영상 · <a id="dictMiniLink" href="https://sldict.korean.go.kr" target="_blank" rel="noopener">사전 페이지 열기 ↗</a></p>
+            <p class="ov-cap"><span id="ovCapText">📖 국립국어원 한국수어사전 공식 영상</span> · <a id="dictMiniLink" href="https://sldict.korean.go.kr" target="_blank" rel="noopener">사전 페이지 열기 ↗</a></p>
           </div>
 
           <!-- 기본(공식 영상 연결 전): 1단계 메인 버튼 = 국립국어원 한국수어사전 공식 영상 -->
@@ -737,6 +756,8 @@ body.voice-off .line-say,body.voice-off .scn-voice{opacity:.35}
             </a>
           </div>
         </div>
+
+        <p class="ai-notice" id="aiNotice" hidden><b>AI 시범 영상</b> · 정확한 손동작은 아래 2단계 국립국어원 공식 영상으로 꼭 복습하세요</p>
 
         <div class="step1-controls">
           <div class="controls" role="group" aria-label="재생 속도 · 다시 보기">
@@ -760,7 +781,7 @@ body.voice-off .line-say,body.voice-off .scn-voice{opacity:.35}
           <p class="orig" id="handDesc"></p>
         </div>
 
-        <p class="src-line">출처: <a href="https://sldict.korean.go.kr" target="_blank" rel="noopener">국립국어원 한국수어사전</a> (CC BY-NC-ND · 비영리 무료 학습용)</p>
+        <p class="src-line" id="stepSrcLine">출처: <a href="https://sldict.korean.go.kr" target="_blank" rel="noopener">국립국어원 한국수어사전</a> (CC BY-NC-ND · 비영리 무료 학습용)</p>
       </section>
 
       <div class="step-flow" aria-hidden="true">2단계 복습 ▼</div>
@@ -771,23 +792,24 @@ body.voice-off .line-say,body.voice-off .scn-voice{opacity:.35}
           <span class="step-badge gold">2단계</span>
           <div class="step-titles">
             <h3 class="step-title" id="stepDictTitle">국립국어원 사전 페이지로 복습하기</h3>
-            <p class="step-sub">용례 · 비슷한 수어 · 변이형 · 입모양을 확인하고 복습 체크를 남겨요</p>
+            <p class="step-sub" id="stepDictSub">용례 · 비슷한 수어 · 변이형 · 입모양을 확인하고 복습 체크를 남겨요</p>
           </div>
         </div>
-        <ul class="dict-checklist" aria-label="국립국어원 사전 페이지에서 확인할 것">
+        <ul class="dict-checklist" id="dictChecklist" aria-label="국립국어원 사전 페이지에서 확인할 것">
           <li><b>용례</b><span>실제 문장 속에서 이 수어가 어떻게 쓰이는지 확인해요</span></li>
           <li><b>비슷한 수어</b><span>헷갈리는 다른 수어와 손 모양을 비교해요</span></li>
           <li><b>변이형</b><span>지역·세대에 따라 다른 손 모양이 있는지 살펴봐요</span></li>
           <li><b>입모양</b><span>한국어 입모양(입술 모양)이 함께 표시되는지 확인해요</span></li>
         </ul>
         <a class="dict-cta" id="dictLink" href="https://sldict.korean.go.kr/front/search/searchAllList.do?searchKeyword=%EC%95%88%EB%85%95%ED%95%98%EC%84%B8%EC%9A%94" target="_blank" rel="noopener">
-          <span class="dict-main"><span class="dict-kicker">📖 국립국어원 한국수어사전</span><span class="dict-big">「안녕하세요」 사전 페이지 열기&nbsp;<span class="dict-arrow" aria-hidden="true">↗</span></span></span>
+          <span class="dict-main"><span class="dict-kicker" id="dictKicker">📖 국립국어원 한국수어사전</span><span class="dict-big">「안녕하세요」 사전 페이지 열기&nbsp;<span class="dict-arrow" aria-hidden="true">↗</span></span></span>
           <span class="dict-sub" id="dictHint">한국수어사전 공식 페이지 · 검색어 「안녕하세요」 · 새 탭에서 열려요</span>
         </a>
         <button type="button" class="review-check" id="reviewCheckBtn" aria-pressed="false">
           <span class="rc-box" aria-hidden="true">✓</span>
           <span class="rc-body"><b id="reviewCheckTitle">2단계 복습 완료로 체크하기</b><small id="reviewCheckSub">사전 페이지에서 용례·비슷한 수어·변이형·입모양을 확인했어요</small></span>
         </button>
+        <p class="src-line" id="dictSrcLine" hidden>출처: <a href="https://sldict.korean.go.kr" target="_blank" rel="noopener">국립국어원 한국수어사전</a> (CC BY-NC-ND · 비영리 무료 학습용) · 수형 설명은 국립국어원 공식 수형 설명을 따랐어요</p>
       </section>
 
         <div class="cue">
@@ -985,7 +1007,9 @@ body.voice-off .line-say,body.voice-off .scn-voice{opacity:.35}
 
       <div class="credit">
         <strong>출처 · 이용 안내</strong>
-        이 앱은 <b>무료 한국수어 학습 도우미</b>입니다. 1단계는 국립국어원 한국수어사전 공식 영상으로 먼저 익히고, 2단계는 사전 페이지에서 용례·비슷한 수어·변이형·입모양을 확인하며 복습해요. 여성 음성 해설·수형 설명·180개 단어 퀴즈·학습 진도 관리는 무료로 제공합니다.
+        이 앱은 <b>무료 한국수어 학습 도우미</b>입니다. 필수 20단어는 1단계 AI 실사 강사 시범 영상으로 선학습하고, 2단계 국립국어원 공식 영상·사전 페이지에서 수형 설명·용례·비슷한 수어·변이형·입모양을 확인하며 복습해요. 나머지 160단어는 1단계 국립국어원 한국수어사전 공식 영상으로 먼저 익힙니다. 여성 음성 해설·수형 설명·180개 단어 퀴즈·학습 진도 관리는 무료로 제공합니다.
+        <br>
+        AI 시범 영상 20편은 자체 제작한 무료 학습용 보조 영상입니다. 정확한 표준 수어 동작은 2단계 국립국어원 한국수어사전 공식 영상으로 꼭 복습해 주세요.
         <br>
         출처: 국립국어원 한국수어사전 (CC BY-NC-ND · 비영리 무료 학습용)
         <br>
@@ -1138,8 +1162,31 @@ function officialEntryFor(s){
   return null;
 }
 function officialVideoFor(s){ const e = officialEntryFor(s); return e ? e.url : null; }
-function officialPageFor(s){ const e = officialEntryFor(s); return (e && e.page) || ''; }
+function officialPageFor(s){
+  const e = officialEntryFor(s);
+  if(e && e.page) return e.page;
+  const p = String((s && s.officialPageUrl) || '').trim();
+  return /^https:\/\//.test(p) ? p : '';
+}
 function officialMediaCount(){ return SIGNS.filter(s => !!officialEntryFor(s)).length; }
+
+/* ───────────── 1단계 AI 실사 강사 시범 영상 (필수 20단어) ─────────────
+   · signs.js 의 단어 항목에 aiVideo:"ai-videos/<slug>.mp4" 가 있는 20단어만 1단계를
+     'AI 선학습'(실사 강사 시범 영상 · 0.5/1.0배속 · 3회 반복 · 여성 음성 해설)으로 보여준다.
+   · 2단계는 국립국어원 한국수어사전 공식 영상 버튼 + 수형 설명 + 용례/입모양 + 복습 체크.
+   · 나머지 160단어는 기존대로 1단계 국립국어원 공식 영상 연결(버튼/공식 MP4) 구조. */
+function aiVideoFor(s){
+  if(!s) return null;
+  const v = String(s.aiVideo || '').trim();
+  return /^ai-videos\/[a-z0-9-]+\.mp4$/.test(v) ? v : null;
+}
+function aiSigns(){ return SIGNS.filter(s => !!aiVideoFor(s)); }
+function aiListForSearch(){
+  const q = (searchQuery || '').trim().toLowerCase();
+  return aiSigns().filter(x => !q || (x.word + ' ' + (x.sub || '') + ' ' + x.topic + ' ' + (x.say || '')).toLowerCase().indexOf(q) !== -1);
+}
+function lessonVideoFor(s){ return aiVideoFor(s) || officialVideoFor(s); }
+const AI_FILTER = '__ai20__';          /* 주제 칩: 🎬 AI 영상 20 */
 function loadOfficialMedia(){
   if(window.KSL_OFFICIAL_MEDIA){ applyOfficialMedia(window.KSL_OFFICIAL_MEDIA, 'window.KSL_OFFICIAL_MEDIA'); return; }
   try{
@@ -1547,6 +1594,10 @@ window.KSL_DEBUG = function(){
     official: { count: officialMediaCount(), loaded: OFFICIAL_MEDIA.loaded, source: OFFICIAL_MEDIA.source || '',
                 currentVideoUrl: officialVideoFor(curSign) || null,
                 videoVisible: !!((document.getElementById('officialVideoWrap') || {}).offsetParent) && !!(v && v.getAttribute('src')) },
+    ai: { count: aiSigns().length, current: aiVideoFor(curSign) || null,
+          currentVideoUrl: lessonVideoFor(curSign) || null,
+          videoKind: (v && v.dataset && v.dataset.kind) || '',
+          filter: topicFilter, chip: !!(document.getElementById('aiFilterChip')) },
     review: { current: isReviewed(curSign.slug), total: reviewedCount() }
   };
 };
@@ -1621,11 +1672,15 @@ function setPauseUi(){
 function syncLessonMedia(s, opts){
   opts = opts || {};
   if(!s) return;
-  const url = officialVideoFor(s);
+  const ai = aiVideoFor(s);
+  const url = ai || officialVideoFor(s);
   const v = $('#vOfficial'), wrap = $('#officialVideoWrap'), fb = $('#officialFallback'), mini = $('#dictMiniLink');
   if(!v || !wrap || !fb) return;
   if(url){
     wrap.hidden = false; fb.hidden = true;
+    wrap.classList.toggle('ai', !!ai);
+    v.dataset.kind = ai ? 'ai' : 'official';
+    v.setAttribute('aria-label', ai ? ('AI 실사 강사 시범 영상 — ' + s.word) : '국립국어원 한국수어사전 공식 수어 영상');
     if(v.dataset.slug !== s.slug || v.getAttribute('src') !== url){
       v.dataset.slug = s.slug;
       v.src = url;
@@ -1643,6 +1698,7 @@ function syncLessonMedia(s, opts){
     try{ v.pause(); }catch(e){}
     if(v.getAttribute('src')){ try{ v.removeAttribute('src'); v.load(); }catch(e){} }
     v.dataset.slug = '';
+    v.dataset.kind = '';
     wrap.hidden = true; fb.hidden = false;
   }
 }
@@ -1674,7 +1730,7 @@ function resumeLearn(){
   learnPaused = false;
   if(learnRepeat.done){ restartLearn(); return; }
   const s = curSign, v = $('#vOfficial');
-  if(s && officialVideoFor(s) && v && !v.hidden){
+  if(s && lessonVideoFor(s) && v && !v.hidden){
     v.defaultPlaybackRate = curRate; v.playbackRate = curRate;
     const p = v.play(); if(p && p.catch) p.catch(()=>{});
   }
@@ -1688,7 +1744,7 @@ function restartLearn(){
   learnPaused = false;
   learnRepeat.idx = 1; learnRepeat.done = false;
   const v = $('#vOfficial');
-  if(officialVideoFor(s) && v && !v.hidden){
+  if(lessonVideoFor(s) && v && !v.hidden){
     try{ v.currentTime = 0; }catch(e){}
     v.defaultPlaybackRate = curRate; v.playbackRate = curRate;
     const p = v.play(); if(p && p.catch) p.catch(()=>{});
@@ -1710,7 +1766,7 @@ function advanceLearnRepeat(){
   if(!isFinite(mode) || learnRepeat.idx < mode){
     learnRepeat.idx += 1;
     setRepChip(learnRepeat.idx, false);
-    if(officialVideoFor(s)){
+    if(lessonVideoFor(s)){
       const v = $('#vOfficial');
       if(v && !v.hidden){
         try{ v.currentTime = 0; }catch(e){}
@@ -1726,7 +1782,7 @@ function advanceLearnRepeat(){
 function onWordAudioEnded(){
   if(curTab !== 'learn' || !curSign) return;
   if(learnPaused || learnRepeat.done || !voiceOn) return;
-  if(officialVideoFor(curSign)) return;   /* 공식 영상이 있으면 영상 종료가 반복을 이끈다 */
+  if(lessonVideoFor(curSign)) return;   /* 1단계 영상(AI 시범/공식 MP4)이 있으면 영상 종료가 반복을 이끈다 */
   advanceLearnRepeat();
 }
 
@@ -1832,8 +1888,9 @@ function renderScenarios(){
 /* ───────────── 주제 필터 · 단어 검색 ───────────── */
 function stageListFiltered(){
   const q = (searchQuery || '').trim().toLowerCase();
-  return stageSigns(curStage).filter(x => {
-    if(topicFilter !== '전체' && x.topic !== topicFilter) return false;
+  const base = topicFilter === AI_FILTER ? aiSigns() : stageSigns(curStage);
+  return base.filter(x => {
+    if(topicFilter !== '전체' && topicFilter !== AI_FILTER && x.topic !== topicFilter) return false;
     if(!q) return true;
     return (x.word + ' ' + (x.sub || '') + ' ' + x.topic + ' ' + (x.say || '')).toLowerCase().indexOf(q) !== -1;
   });
@@ -1842,20 +1899,57 @@ function renderTopics(){
   const wrapEl = $('#topicChips'); if(!wrapEl) return;
   wrapEl.innerHTML = '';
   const list = stageSigns(curStage);
-  const tps = ['전체'].concat(TOPICS[curStage] || []);
-  tps.forEach(tp => {
+  const aiList = aiSigns();
+  const entries = [{ key:'전체', label:'전체', n:list.length }]
+    .concat(aiList.length ? [{ key:AI_FILTER, label:'🎬 AI 영상 ', n:aiList.length, ai:true }] : [])
+    .concat((TOPICS[curStage] || []).map(tp => ({ key:tp, label:tp, n:list.filter(x => x.topic === tp).length })));
+  entries.forEach(e => {
     const b = document.createElement('button');
     b.type = 'button';
-    b.className = 'topic-chip' + (tp === topicFilter ? ' on' : '');
+    b.className = 'topic-chip' + (e.ai ? ' ai-chip' : '') + (e.key === topicFilter ? ' on' : '');
+    if(e.ai){ b.id = 'aiFilterChip'; }
     b.setAttribute('role', 'tab');
-    b.setAttribute('aria-selected', tp === topicFilter ? 'true' : 'false');
-    b.dataset.topic = tp;
-    const cnt = tp === '전체' ? list.length : list.filter(x => x.topic === tp).length;
-    const t = document.createTextNode(tp); const sm = document.createElement('small'); sm.textContent = String(cnt);
+    b.setAttribute('aria-selected', e.key === topicFilter ? 'true' : 'false');
+    b.dataset.topic = e.ai ? 'ai20' : e.key;
+    const t = document.createTextNode(e.label); const sm = document.createElement('small'); sm.textContent = String(e.n);
     b.append(t, sm);
-    b.addEventListener('click', () => { topicFilter = tp; renderLearn(); });
+    b.addEventListener('click', () => { topicFilter = e.key; renderLearn(); });
     wrapEl.appendChild(b);
   });
+}
+
+/* ── 1단계 모드(AI 선학습 / 국립국어원 공식)에 맞춰 라벨·수형 카드 위치 전환 ── */
+function applyLessonMode(s, isAI){
+  const setTxt = (id, t) => { const el = document.getElementById(id); if(el) el.textContent = t; };
+  const shapeCard = $('#shapeCard');
+  const stepSrc = $('#stepSrcLine'), dictSrc = $('#dictSrcLine');
+  const aiNotice = $('#aiNotice'), ofK = $('#ofKicker'), ovCap = $('#ovCapText');
+  const mini = $('#dictMiniLink');
+  const wrap = $('#officialVideoWrap');
+  const jump = $('#aiJumpChip');
+  if(wrap) wrap.classList.toggle('ai', !!isAI);
+  if(jump){
+    const on = (topicFilter === AI_FILTER);
+    jump.classList.toggle('on', on);
+    jump.setAttribute('aria-pressed', on ? 'true' : 'false');
+  }
+  if(ofK) ofK.textContent = isAI ? '🎬 AI 실사 강사 시범 영상' : '📖 국립국어원 한국수어사전 공식 영상';
+  if(ovCap) ovCap.textContent = isAI ? '🎬 자체 제작 AI 실사 강사 시범 영상' : '📖 국립국어원 한국수어사전 공식 영상';
+  if(mini) mini.textContent = isAI ? '국립국어원 공식 페이지 열기 ↗' : '사전 페이지 열기 ↗';
+  if(aiNotice) aiNotice.hidden = !isAI;
+  setTxt('stepOfficialTitle', isAI ? 'AI 실사 강사 시범 영상으로 선학습' : '국립국어원 공식 영상으로 먼저 익히기');
+  setTxt('stepDictTitle', isAI ? '국립국어원 공식 영상으로 복습하기' : '국립국어원 사전 페이지로 복습하기');
+  setTxt('stepDictSub', isAI ? '수형 설명 · 용례 · 비슷한 수어 · 변이형 · 입모양을 확인하고 복습 체크를 남겨요'
+                             : '용례 · 비슷한 수어 · 변이형 · 입모양을 확인하고 복습 체크를 남겨요');
+  const dictK = $('#dictKicker');
+  if(dictK) dictK.textContent = isAI ? '국립국어원 한국수어사전 공식 영상' : '📖 국립국어원 한국수어사전';
+  if(stepSrc) stepSrc.hidden = !!isAI;
+  if(dictSrc) dictSrc.hidden = !isAI;
+  if(shapeCard){
+    const checklist = $('#dictChecklist');
+    if(isAI && checklist){ if(shapeCard.nextElementSibling !== checklist) checklist.parentNode.insertBefore(shapeCard, checklist); }
+    else if(!isAI && stepSrc){ if(shapeCard.nextElementSibling !== stepSrc) stepSrc.parentNode.insertBefore(shapeCard, stepSrc); }
+  }
 }
 
 function renderLearn(){
@@ -1868,11 +1962,19 @@ function renderLearn(){
 
   const s = curSign;
   const st = STAGES.find(x => x.id === s.stage);
-  const list = stageSigns(s.stage);
+  const isAI = !!aiVideoFor(s);
+  const isAiFilter = (topicFilter === AI_FILTER);
+  const stageList = stageSigns(s.stage);
+  const aiList = aiSigns();
+  const order = isAiFilter ? aiList : stageList;
+  const listIdx = order.indexOf(s);
+  applyLessonMode(s, isAI);
   const chip = $('#lessonActChip');
   chip.textContent = st.act + '막 · ' + st.name;
   chip.style.setProperty('--chip', st.color);
-  $('#lessonStep').textContent = (list.indexOf(s)+1) + ' / ' + list.length;
+  $('#lessonStep').textContent = listIdx >= 0
+    ? ((listIdx + 1) + ' / ' + order.length)
+    : ((stageList.indexOf(s) + 1) + ' / ' + stageList.length);
   $('#wordTitle').textContent = s.word;
   const subEl = $('#wordSub');
   subEl.textContent = s.sub || '';
@@ -1884,15 +1986,21 @@ function renderLearn(){
   const dkw = dictKeywordFor(s);
   const dlink = $('#dictLink');
   if(dlink){
-    dlink.href = dictUrlFor(s);
-    dlink.setAttribute('aria-label', '국립국어원 한국수어사전에서 「' + dkw + '」 사전 페이지 열기 (새 탭에서 열림)');
+    dlink.href = officialPageFor(s) || dictUrlFor(s);
+    dlink.setAttribute('aria-label', isAI
+      ? ('국립국어원 한국수어사전에서 「' + dkw + '」 실제 수어 영상 보기 (새 탭에서 열림)')
+      : ('국립국어원 한국수어사전에서 「' + dkw + '」 사전 페이지 열기 (새 탭에서 열림)'));
     const big = $('.dict-big', dlink);
-    if(big) big.innerHTML = '「' + escapeHtml(dkw) + '」 사전 페이지 열기&nbsp;<span class="dict-arrow" aria-hidden="true">↗</span>';
+    if(big) big.innerHTML = isAI
+      ? '📖 국립국어원 실제 수어 영상 보기&nbsp;<span class="dict-arrow" aria-hidden="true">↗</span>'
+      : ('「' + escapeHtml(dkw) + '」 사전 페이지 열기&nbsp;<span class="dict-arrow" aria-hidden="true">↗</span>');
   }
   const dhint = $('#dictHint');
-  if(dhint) dhint.textContent = '한국수어사전 공식 페이지 · 검색어 「' + dkw + '」 · 새 탭에서 열려요';
+  if(dhint) dhint.textContent = isAI
+    ? ('한국수어사전 공식 페이지 · 「' + dkw + '」 · 새 탭에서 공식 수어 영상이 열려요')
+    : ('한국수어사전 공식 페이지 · 검색어 「' + dkw + '」 · 새 탭에서 열려요');
 
-  /* 1단계 메인 공식 버튼 */
+  /* 1단계 메인 공식 버튼 (AI 단어는 영상이 1단계를 대신하므로 숨김) */
   const mlink = $('#dictMainLink');
   if(mlink){
     mlink.href = officialPageFor(s) || dictUrlFor(s);
@@ -1904,9 +2012,11 @@ function renderLearn(){
   }
   const ofWord = $('#ofWord'); if(ofWord) ofWord.textContent = s.word;
   const sub1 = $('#stepOfficialSub');
-  if(sub1) sub1.textContent = (officialVideoFor(s) ? '국립국어원 공식 영상 앱 내 재생' : '국립국어원 한국수어사전 공식 영상 연결') + ' · 여성 음성 해설 · 0.5/1.0배속 · 기본 3회 반복';
+  if(sub1) sub1.textContent = isAI
+    ? 'AI 시범 영상 · 0.5/1.0배속 · 기본 3회 반복 · 여성 음성 해설'
+    : ((officialVideoFor(s) ? '국립국어원 공식 영상 앱 내 재생' : '국립국어원 한국수어사전 공식 영상 연결') + ' · 여성 음성 해설 · 0.5/1.0배속 · 기본 3회 반복');
 
-  /* 1단계 수형·동작 설명 */
+  /* 1단계(또는 AI 단어는 2단계) 수형·동작 설명 */
   const pts = $('#points'); pts.innerHTML = '';
   s.points.forEach((p, i) => {
     const li = document.createElement('li'); li.dataset.n = String(i+1); li.textContent = p; pts.appendChild(li);
@@ -1939,24 +2049,29 @@ function renderLearn(){
   btn.textContent = done ? '✅ 배웠어요! (+20 XP 획득)' : '배웠어요! (+20 XP)';
   $('#doneRow').hidden = !done;
 
-  $('#programTitle').textContent = st.act + '막 프로그램 · ' + st.name;
+  $('#programTitle').textContent = isAiFilter ? '🎬 AI 영상 20단어' : (st.act + '막 프로그램 · ' + st.name);
   renderTopics();
   const shown = stageListFiltered();
   const filtered = (topicFilter !== '전체' || searchQuery.trim());
-  $('#programCount').textContent = (filtered ? shown.length + '개 표시 / ' + list.length + '개' : list.length + '개 단어') + ' · 탭해서 골라 보세요';
+  $('#programCount').textContent = isAiFilter
+    ? shown.length + '개 표시 · AI 선학습 20단어'
+    : ((filtered ? shown.length + '개 표시 / ' + stageList.length + '개' : stageList.length + '개 단어') + ' · 탭해서 골라 보세요');
   const grid = $('#lessonGrid');
   grid.innerHTML = '';
   shown.forEach(x => {
     const b = document.createElement('button');
     b.type = 'button';
     const dn = isDone(x.slug), rvd = isReviewed(x.slug);
+    const ord = isAiFilter ? aiList.indexOf(x) : stageList.indexOf(x);
     b.className = 'wcard' + (x.slug === s.slug ? ' sel' : '') + (dn ? ' done' : '') + (rvd ? ' reviewed' : '');
     b.dataset.slug = x.slug;
     b.dataset.topic = x.topic;
-    b.setAttribute('aria-label', (list.indexOf(x)+1) + '번 ' + x.word + ' · ' + x.topic + (dn ? ' · 배움 완료' : '') + (rvd ? ' · 복습 완료' : ''));
-    const num = document.createElement('span'); num.className = 'w-num'; num.textContent = String(list.indexOf(x)+1).padStart(2, '0');
+    if(aiVideoFor(x)) b.dataset.ai = '1';
+    b.setAttribute('aria-label', (ord+1) + '번 ' + x.word + ' · ' + x.topic + (aiVideoFor(x) ? ' · AI 시범 영상' : '') + (dn ? ' · 배움 완료' : '') + (rvd ? ' · 복습 완료' : ''));
+    const num = document.createElement('span'); num.className = 'w-num'; num.textContent = String(ord+1).padStart(2, '0');
     const w = document.createElement('span'); w.className = 'p-word'; w.textContent = x.word;
     const marks = document.createElement('span'); marks.className = 'w-marks'; marks.setAttribute('aria-hidden','true');
+    if(aiVideoFor(x)){ const m = document.createElement('span'); m.className = 'm-ai'; m.textContent = '🎬 AI'; marks.appendChild(m); }
     if(dn){ const m = document.createElement('span'); m.className = 'm-done'; m.textContent = '배움✓'; marks.appendChild(m); }
     if(rvd){ const m = document.createElement('span'); m.className = 'm-rev'; m.textContent = '복습✓'; marks.appendChild(m); }
     b.append(num, w, marks);
@@ -1972,10 +2087,15 @@ function selectLesson(slug, opts={}){
   const s = signBySlug(slug);
   if(!s) return;
   const stageChanged = (s.stage !== curStage);
-  const hiddenByFilter = (topicFilter !== '전체' && topicFilter !== s.topic && stageSigns(s.stage).some(x => x.slug === slug && x.topic !== topicFilter));
+  const isAiFilter = (topicFilter === AI_FILTER);
+  const searchMiss = (searchQuery.trim() && !stageListFiltered().some(x => x.slug === slug));
+  /* AI 영상 20 필터는 막을 넘나들어도 유지한다 (AI 단어가 아니거나 검색에 없을 때만 해제) */
+  const resetFilter = isAiFilter
+    ? (!aiVideoFor(s) || (searchQuery.trim() && !aiListForSearch().some(x => x.slug === slug)))
+    : (stageChanged || (topicFilter !== '전체' && topicFilter !== s.topic && stageSigns(s.stage).some(x => x.slug === slug && x.topic !== topicFilter)) || searchMiss);
   curSign = s;
   curStage = s.stage;
-  if(stageChanged || hiddenByFilter || (searchQuery.trim() && !stageListFiltered().some(x => x.slug === slug))){
+  if(resetFilter){
     topicFilter = '전체'; searchQuery = '';
     const inp = $('#wordSearch'); if(inp) inp.value = '';
     const cl = $('#searchClear'); if(cl) cl.hidden = true;
@@ -1989,13 +2109,15 @@ function selectLesson(slug, opts={}){
 }
 
 function selectStage(stageId){
-  if(stageId === curStage) return;
+  if(stageId === curStage && topicFilter !== AI_FILTER) return;
   topicFilter = '전체'; searchQuery = '';
   const inp = $('#wordSearch'); if(inp) inp.value = '';
   const cl = $('#searchClear'); if(cl) cl.hidden = true;
   const list = stageSigns(stageId);
   const target = list.find(x => !isDone(x.slug)) || list[0];
-  selectLesson(target.slug);
+  curSign = target; curStage = target.stage;
+  renderLearn();
+  startLesson(target);
 }
 
 let sealTimer = null;
@@ -2445,6 +2567,15 @@ function showTab(name){
 
 /* ───────────── 이벤트 연결 ───────────── */
 $$('.act').forEach(b => b.addEventListener('click', () => selectStage(b.dataset.stage)));
+const aiJumpEl = $('#aiJumpChip');
+if(aiJumpEl) aiJumpEl.addEventListener('click', () => {
+  topicFilter = (topicFilter === AI_FILTER) ? '전체' : AI_FILTER;
+  renderLearn();
+  if(topicFilter === AI_FILTER){
+    const grid = $('#lessonGrid');
+    if(grid && grid.scrollIntoView) grid.scrollIntoView({ behavior:'smooth', block:'start' });
+  }
+});
 $$('.rate-btn').forEach(b => b.addEventListener('click', () => setRate(parseFloat(b.dataset.rate))));
 $('#replayBtn').addEventListener('click', restartLearn);
 $('#pauseBtn').addEventListener('click', togglePause);
@@ -2455,7 +2586,7 @@ $('#hearWord').addEventListener('click', () => {
 $('#vOfficial').addEventListener('ended', () => {
   if(curTab !== 'learn' || !curSign) return;
   if(learnPaused || learnRepeat.done) return;
-  if(!officialVideoFor(curSign)) return;
+  if(!lessonVideoFor(curSign)) return;
   advanceLearnRepeat();
 });
 $('#repeatBtn').addEventListener('click', () => {
