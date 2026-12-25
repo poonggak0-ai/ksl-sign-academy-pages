@@ -1090,7 +1090,7 @@ const TOPICS = window.KSL_TOPICS || {};
      다른 뜻만 나오는 경우에만 실제 검색 결과가 있는 가까운 표준어로 바꿔 두었습니다. */
 const DICT_SEARCH_URL = 'https://sldict.korean.go.kr/front/search/searchAllList.do?searchKeyword=';
 const DICT_KW = {
-  '03-mianhamnida':'미안하다', '06-ne-ye':'대답', '10-bap-siksa':'식사', '12-dowajuda':'돕다',
+  '03-mianhamnida':'미안하다', '06-ne-ye':'예', '10-bap-siksa':'식사', '12-dowajuda':'돕다',
   '15-cheoncheonhi':'천천하다', '18-saranghada':'사랑', 'b-aniyo':'아니다', 'b-butak':'부탁하다',
   'b-hwanyeong':'어서 오세요', 'b-jalga':'안녕히', 'b-seonsaeng':'교사', 'b-ai':'어린이',
   'b-pigon':'피곤', 'b-haengbok':'행복', 'b-jaemi':'재미', 'm-jumun':'주문', 'm-cha':'자동차',
@@ -1984,11 +1984,12 @@ function renderLearn(){
   if(revChip) revChip.hidden = !isReviewed(s.slug);
 
   const dkw = dictKeywordFor(s);
+  const dkwShow = isAI ? (String(s.word || '').replace(/\(.*?\)/g, '').trim() || dkw) : dkw;
   const dlink = $('#dictLink');
   if(dlink){
     dlink.href = officialPageFor(s) || dictUrlFor(s);
     dlink.setAttribute('aria-label', isAI
-      ? ('국립국어원 한국수어사전에서 「' + dkw + '」 실제 수어 영상 보기 (새 탭에서 열림)')
+      ? ('국립국어원 한국수어사전에서 「' + dkwShow + '」 실제 수어 영상 보기 (새 탭에서 열림)')
       : ('국립국어원 한국수어사전에서 「' + dkw + '」 사전 페이지 열기 (새 탭에서 열림)'));
     const big = $('.dict-big', dlink);
     if(big) big.innerHTML = isAI
@@ -1997,7 +1998,7 @@ function renderLearn(){
   }
   const dhint = $('#dictHint');
   if(dhint) dhint.textContent = isAI
-    ? ('한국수어사전 공식 페이지 · 「' + dkw + '」 · 새 탭에서 공식 수어 영상이 열려요')
+    ? ('한국수어사전 공식 페이지 · 「' + dkwShow + '」 · 새 탭에서 공식 수어 영상이 열려요')
     : ('한국수어사전 공식 페이지 · 검색어 「' + dkw + '」 · 새 탭에서 열려요');
 
   /* 1단계 메인 공식 버튼 (AI 단어는 영상이 1단계를 대신하므로 숨김) */
